@@ -37,6 +37,32 @@ Spark engine created **24 tasks** for reading and processing the data and **200 
 
 Totally spark took **7m 35s**. It is **20% increased** from default execution time.
 
+## Scenario - 3
+### Dataset used: 57M	
+
+In this scenario I will run the spark-submit with the reduced executer and driver configuration properties.
+
+`queue peak_analytics`
+
+`executor-memory 8g `
+
+`executor-cores 16 `
+
+`driver-memory 8g `
+
+`driver-cores 16`
+
+I will create a python script which will contain the process of removing duplicates and moving data from source table to target table. I submitted the query using the command
+
+`spark-submit --queue peak_analytics --executor-memory 8g --executor-cores 16 --driver-memory 8g --driver-cores 16 spark_test.py`
+
+
+Spark engine created **24 tasks** for reading and processing the data and **200 tasks** for writing the data into the target table. 
+
+Totally spark took **7m 01s**. It is **15% increased** from default execution time.
+
+
+
 
 
 
